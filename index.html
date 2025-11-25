@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<!-- head_section_start -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>living-lab</title>
+  <!-- google_font_cdns -->
+  <!-- font-sora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
+  <!-- font-poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+  <!-- daisyUI_4.12.23_css_file_and_tailwind_css_cdn -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.23/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- custom_styles_start -->
+  <style>
+    .font-sora {
+      font-family: "Sora", serif;
+    }
+
+    .font-poppins {
+      font-family: "Poppins", serif;
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            clifford: '#da373d',
+            'btn-primary': '#16a34a',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- animation_style_start -->
+  <style>
+    @keyframes pulse-scale {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.4);
+      }
+    }
+
+    .animate-pulse-scale {
+      animation: pulse-scale 1.5s infinite ease-in-out;
+    }
+  </style>
+  <!-- animation_style_end -->
+  <!-- custom_styles_end -->
+
+  <!-- Font Awesome CDN -->
+  <script src="https://kit.fontawesome.com/d18f75e53f.js" crossorigin="anonymous"></script>
+  <!-- Three.js & OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+</head>
+<!-- head_section_end -->
+
+<!-- body_section_start -->
+
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen"
+    class="fixed inset-0 z-50 bg-white flex flex-col items-center justify-center transition-opacity duration-1000">
+    <img src="./images/logo-bairon-huver.png" alt="Loading..." class="w-48 mb-8 animate-bounce">
+    <h1 class="font-sora text-4xl font-bold text-green-800 mb-4">Welcome to Bairon y Huver</h1>
+    <p class="font-poppins text-gray-600 mb-8">Experience the freshness of Colombia.</p>
+    <button onclick="enterStore()"
+      class="btn btn-primary btn-lg text-white font-sora shadow-lg hover:scale-105 transition-transform">
+      Enter Store <i class="fa-solid fa-arrow-right ml-2"></i>
+    </button>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bg-music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    function enterStore() {
+      const screen = document.getElementById('loading-screen');
+      const music = document.getElementById('bg-music');
+
+      screen.style.opacity = '0';
+      setTimeout(() => {
+        screen.style.display = 'none';
+      }, 1000);
+
+      // Try to play music (user interaction allowed)
+      music.volume = 0.3;
+      music.play().catch(e => console.log("Audio play failed:", e));
+    }
+
+    function handleSearch(e) {
+      if (e.key === 'Enter') {
+        const query = e.target.value;
+        if (query) {
+          window.location.href = `products.html?search=${encodeURIComponent(query)}`;
+        }
+      }
+    }
+  </script>
+  <!-- header_section_start -->
+  <!-- header_section_start -->
+  <header class="w-full mx-auto my-9 bg-gradient-to-t from-[#fcfbf9] to-[#ffffff]">
+    <!-- nav_start -->
+    <nav class="w-full border-b-2 border-green-300 lg:border-b-0 overflow-hidden">
+      <div class="navbar bg-base-100 w-[90%] ml-6 lg:ml-16">
+        <!-- left_section(logo) -->
+        <div class="navbar-start flex items-center gap-2">
+          <img class="w-24 lg:w-32" src="./images/logo-bairon-huver.png" alt="Bairon y Huver Logo">
+          <span class="font-sora font-bold text-xl lg:text-2xl text-green-800 tracking-tight hidden lg:block">Bairon y
+            Huver</span>
+        </div>
+
+        <!-- center_nav(lg) -->
+        <div class="navbar-center hidden lg:flex">
+          <ul class="menu menu-horizontal px-1 font-sora text-lg text-[#4b4b4b]">
+            <li><a href="products.html">Product</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact us</a></li>
+            <li><a href="https://wa.me/573208248854" target="_blank" class="text-green-600 font-bold"><i
+                  class="fa-brands fa-whatsapp mr-1"></i> 320 824 8854</a></li>
+          </ul>
+        </div>
+
+        <!-- nav_right(hamburger+btns) -->
+        <div class="navbar-end gap-4">
+          <!-- hamburger_menu(sm) -->
+          <details class="dropdown lg:hidden">
+            <summary class="btn btn-ghost">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 font-extrabold text-green-500" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+              </svg>
+            </summary>
+
+            <ul tabindex="0"
+              class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow font-sora max-w-[90vw] overflow-hidden">
+              <li><a>Product</a></li>
+              <li><a>Services</a></li>
+              <li><a>Contact us</a></li>
+            </ul>
+          </details>
+
+          <!-- login_&_register_btns(sm:hidden) -->
+          <div class="hidden md:flex gap-4 items-center">
+            <div class="form-control">
+              <input type="text" placeholder="Search..." class="input input-bordered w-24 md:w-auto h-8"
+                onkeypress="handleSearch(event)" />
+            </div>
+            <div class="mt-0 mr-4 cursor-pointer relative" onclick="toggleCart()">
+              <i class="fa-solid fa-cart-shopping text-2xl"></i>
+              <span id="cart-count" class="badge badge-sm badge-primary absolute -top-2 -right-2 hidden">0</span>
+            </div>
+            <div id="auth-buttons" class="flex gap-2">
+              <a onclick="my_modal_login.showModal()"
+                class="btn w-20 text-lg text-black font-sora bg-white border-green-600">Login</a>
+              <a onclick="my_modal_register.showModal()"
+                class="btn btn-success border-none bg-btn-primary text-lg font-sora text-white pl-6 pr-6">Register</a>
+            </div>
+            <div id="user-info" class="hidden flex gap-2 items-center">
+              <span id="user-name" class="font-sora font-bold text-green-700"></span>
+              <button id="manager-btn" onclick="openManagerDashboard()"
+                class="hidden btn btn-sm btn-warning">Dashboard</button>
+              <button onclick="logout()" class="btn btn-sm btn-outline btn-error">Logout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- nav_end -->
+
+    <!-- hero_start -->
+    <section>
+
+      <!-- animation_start -->
+      <div class="flex items-center justify-center w-64 h-64 mx-auto mt-4 mb-0">
+        <img src="./images/vegetable-busket.png" alt="Grocery Icon"
+          class="w-full h-full object-contain animate-pulse-scale" />
+      </div>
+      <!-- animation_end -->
+
+      <div class="hero">
+        <div class="flex flex-col">
+          <h1 class="font-sora text-3xl pl-8 pr-8 lg:text-6xl font-semibold text-center leading-10 mt-20 mb-8">Freshness
+            <span class="text-green-600">You Can <br>
+              Count</span> On, Prices You’ll Love!
+          </h1>
+          <p class="font-sora xl:text-xl text-center mb-8 pl- pr-4">Shop your daily essentials at unbeatable prices.
+            From
+            fresh produce to pantry <br> staples, we’ve got you covered every day!</p>
+          <img src="./images/hero-vegetables.png" alt="">
+        </div>
+      </div>
+    </section>
+    <!-- hero_end -->
+
+  </header>
+  <!-- header_section_end -->
+
+  <!-- main_section_start -->
+  <main>
+    <!-- services_start -->
+    <section id="services" class="pl-4 pr-4 lg:pl-20 lg:pr-20 mt-10">
+      <h1 class="font-sora font-semibold text-3xl lg:text-4xl text-center mb-12 text-green-700">Why Choose Bairon y
+        Huver?
+      </h1>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Service 1 -->
+        <div
+          class="card bg-white shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-b-4 border-green-500">
+          <div class="card-body items-center text-center">
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-green-100 to-green-200 rounded-full flex items-center justify-center mb-4 shadow-sm">
+              <i class="fa-solid fa-truck-fast text-4xl text-green-600"></i>
+            </div>
+            <h3 class="card-title font-sora text-xl">Express Delivery</h3>
+            <p class="font-poppins text-gray-600">Get your groceries delivered in under 2 hours with our hyper-local
+              fleet.</p>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div
+          class="card bg-white shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-b-4 border-orange-500">
+          <div class="card-body items-center text-center">
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-orange-100 to-orange-200 rounded-full flex items-center justify-center mb-4 shadow-sm">
+              <i class="fa-solid fa-leaf text-4xl text-orange-600"></i>
+            </div>
+            <h3 class="card-title font-sora text-xl">100% Organic</h3>
+            <p class="font-poppins text-gray-600">Certified organic produce sourced directly from local sustainable
+              farms.</p>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div
+          class="card bg-white shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-b-4 border-blue-500">
+          <div class="card-body items-center text-center">
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center mb-4 shadow-sm">
+              <i class="fa-solid fa-headset text-4xl text-blue-600"></i>
+            </div>
+            <h3 class="card-title font-sora text-xl">24/7 Concierge</h3>
+            <p class="font-poppins text-gray-600">Our support team is always available to help you with any request.</p>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div
+          class="card bg-white shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-b-4 border-purple-500">
+          <div class="card-body items-center text-center">
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-purple-100 to-purple-200 rounded-full flex items-center justify-center mb-4 shadow-sm">
+              <i class="fa-solid fa-shield-halved text-4xl text-purple-600"></i>
+            </div>
+            <h3 class="card-title font-sora text-xl">Secure Payment</h3>
+            <p class="font-poppins text-gray-600">100% secure transactions with top-tier encryption for your peace of
+              mind.</p>
+          </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div
+          class="card bg-white shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-b-4 border-yellow-500">
+          <div class="card-body items-center text-center">
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-full flex items-center justify-center mb-4 shadow-sm">
+              <i class="fa-solid fa-gift text-4xl text-yellow-600"></i>
+            </div>
+            <h3 class="card-title font-sora text-xl">Member Rewards</h3>
+            <p class="font-poppins text-gray-600">Earn points on every purchase and unlock exclusive discounts.</p>
+          </div>
+        </div>
+
+        <!-- Service 6 -->
+        <div
+          class="card bg-white shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-b-4 border-teal-500">
+          <div class="card-body items-center text-center">
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-teal-100 to-teal-200 rounded-full flex items-center justify-center mb-4 shadow-sm">
+              <i class="fa-solid fa-recycle text-4xl text-teal-600"></i>
+            </div>
+            <h3 class="card-title font-sora text-xl">Eco-Friendly</h3>
+            <p class="font-poppins text-gray-600">We use biodegradable packaging to keep our planet green.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- services_end -->
+
+    <!-- Coupons Section -->
+    <section class="pl-2 pr-2 lg:pl-20 lg:pr-20 mt-16">
+      <h1 class="font-sora font-semibold text-3xl lg:text-4xl text-left mb-6 text-green-600">Exclusive Coupons</h1>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          class="card bg-base-100 shadow-xl border-dashed border-2 border-green-500 hover:scale-105 transition-transform">
+          <div class="card-body items-center text-center">
+            <h2 class="card-title text-2xl font-bold text-green-700">SAVE10</h2>
+            <p>Get 10% off on your first order!</p>
+            <div class="card-actions">
+              <button onclick="applyCoupon('SAVE10')" class="btn btn-primary text-white">Apply Coupon</button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="card bg-base-100 shadow-xl border-dashed border-2 border-orange-500 hover:scale-105 transition-transform">
+          <div class="card-body items-center text-center">
+            <h2 class="card-title text-2xl font-bold text-orange-700">PARKINGFREE</h2>
+            <p>Free Parking for 2 Hours.</p>
+            <div class="card-actions">
+              <button onclick="applyCoupon('PARKINGFREE')" class="btn btn-warning text-white">Apply Coupon</button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="card bg-base-100 shadow-xl border-dashed border-2 border-blue-500 hover:scale-105 transition-transform">
+          <div class="card-body items-center text-center">
+            <h2 class="card-title text-2xl font-bold text-blue-700">VEGGIE20</h2>
+            <p>20% off on all vegetables.</p>
+            <div class="card-actions">
+              <button onclick="applyCoupon('VEGGIE20')" class="btn btn-info text-white">Apply Coupon</button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="card bg-base-100 shadow-xl border-dashed border-2 border-purple-500 hover:scale-105 transition-transform">
+          <div class="card-body items-center text-center">
+            <h2 class="card-title text-2xl font-bold text-purple-700">FAMILY25</h2>
+            <p>25% off for Family Bundles.</p>
+            <div class="card-actions">
+              <button onclick="applyCoupon('FAMILY25')" class="btn btn-secondary text-white">Apply Coupon</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- popular_products_start -->
+    <section id="products" class="pl-2 pr-2 lg:pl-20 lg:pr-20 mt-32 bg-[#EFEBE3]">
+      <h1 class="font-sora font-semibold text-3xl lg:text-4xl text-left pt-16 pb-8 text-green-600">Popular Products</h1>
+      <div class="grid lg:grid-cols-3 gap-6 lg:gap-x-0 pb-20">
+        <!-- big_card -->
+        <div
+          class="relative w-auto lg:w-[370px] h-[335px] lg:h-full bg-gradient-to-br from-[#67ce4c] to-[#e6fae2] rounded-lg">
+          <h3 class="font-sora text-white text-4xl font-bold mt-8 mb-4 pl-4">30% Off</h3>
+          <p class="font-sora mb-4 pl-4">Discover a world of Organic and Fresh <br> Fruits and Vegetables.</p>
+          <button onclick="addToCart('Organic Bundle', 59.99)"
+            class="font-sora bg-white font-semibold ml-4 pl-4 pr-4 pt-1 pb-1 rounded-lg hover:bg-gray-100 transition">Add
+            to Cart</button>
+          <img class="w-60 h-52 lg:w-auto lg:h-auto absolute bottom-0 right-0  lg:mr-2 lg:bottom-0 lg:right-0"
+            src="./images/vegetable-offer.png" alt="">
+        </div>
+        <!-- small_cards_curated -->
+        <div
+          class="font-sora w-fit grid grid-cols-2 lg:grid-cols-3 lg:grid-rows-3 gap-2 lg:gap-6 lg:gap-x-10 lg:col-span-2">
+
+          <!-- Onion -->
+          <div class="pl-2 w-auto h-20 lg:w-64 lg:h-28 bg-white rounded-lg flex justify-center items-center gap-4">
+            <img class="bg-[#EFEBE3] rounded-lg w-16 h-16 object-contain" src="./images/onion.png" alt="Onion">
+            <div>
+              <div class="flex gap-2">
+                <i class="fa-solid fa-star text-yellow-500"></i>
+                <p class="text-xs lg:text-xl">4.5</p>
+              </div>
+              <h4 class="text-xs lg:text-xl font-bold">Onion 1 KG</h4>
+              <p class="text-xs lg:text-xl">$89.99</p>
+            </div>
+          </div>
+
+          <!-- Tomato -->
+          <div class="pl-2 w-auto h-20 lg:w-64 lg:h-28 bg-white rounded-lg flex justify-center items-center gap-4">
+            <img class="bg-[#EFEBE3] rounded-lg w-16 h-16 object-contain" src="./images/tomato.png" alt="Tomato">
+            <div>
+              <div class="flex gap-2">
+                <i class="fa-solid fa-star text-yellow-500"></i>
+                <p class="text-xs lg:text-xl">4.4</p>
+              </div>
+              <h4 class="text-xs lg:text-xl font-bold">Tomato 500 g</h4>
+              <p class="text-xs lg:text-xl">$39.99</p>
+            </div>
+          </div>
+
+          <!-- Potato -->
+          <div class="pl-2 w-auto h-20 lg:w-64 lg:h-28 bg-white rounded-lg flex justify-center items-center gap-4">
+            <img class="bg-[#EFEBE3] rounded-lg w-16 h-16 object-contain" src="./images/potato.png" alt="Potato">
+            <div>
+              <div class="flex gap-2">
+                <i class="fa-solid fa-star text-yellow-500"></i>
+                <p class="text-xs lg:text-xl">4.3</p>
+              </div>
+              <h4 class="text-xs lg:text-xl font-bold">Potato 1 KG</h4>
+              <p class="text-xs lg:text-xl">$79.99</p>
+            </div>
+          </div>
+
+          <!-- Milk (Replaced Onion) -->
+          <div class="pl-2 w-auto h-20 lg:w-64 lg:h-28 bg-white rounded-lg flex justify-center items-center gap-4">
+            <img class="bg-[#EFEBE3] rounded-lg w-16 h-16 object-contain"
+              src="https://cdn-icons-png.flaticon.com/512/2405/2405451.png" alt="Milk">
+            <div>
+              <div class="flex gap-2">
+                <i class="fa-solid fa-star text-yellow-500"></i>
+                <p class="text-xs lg:text-xl">4.8</p>
+              </div>
+              <h4 class="text-xs lg:text-xl font-bold">Milk 1L</h4>
+              <p class="text-xs lg:text-xl">$15.00</p>
+            </div>
+          </div>
+
+          <!-- Meat (Replaced Onion) -->
+          <div class="pl-2 w-auto h-20 lg:w-64 lg:h-28 bg-white rounded-lg flex justify-center items-center gap-4">
+            <img class="bg-[#EFEBE3] rounded-lg w-16 h-16 object-contain"
+              src="https://cdn-icons-png.flaticon.com/512/3143/3143643.png" alt="Meat">
+            <div>
+              <div class="flex gap-2">
+                <i class="fa-solid fa-star text-yellow-500"></i>
+                <p class="text-xs lg:text-xl">4.9</p>
+              </div>
+              <h4 class="text-xs lg:text-xl font-bold">Beef Steak</h4>
+              <p class="text-xs lg:text-xl">$450.00</p>
+            </div>
+          </div>
+
+          <!-- Dog Food (Replaced Tomato) -->
+          <div class="pl-2 w-auto h-20 lg:w-64 lg:h-28 bg-white rounded-lg flex justify-center items-center gap-4">
+            <img class="bg-[#EFEBE3] rounded-lg w-16 h-16 object-contain"
+              src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Dog Food">
+            <div>
+              <div class="flex gap-2">
+                <i class="fa-solid fa-star text-yellow-500"></i>
+                <p class="text-xs lg:text-xl">4.7</p>
+              </div>
+              <h4 class="text-xs lg:text-xl font-bold">Dog Food</h4>
+              <p class="text-xs lg:text-xl">$120.00</p>
+            </div>
+          </div>
+
+          <!-- Fruits (Replaced Potato) -->
+          <div class="pl-2 w-auto h-20 lg:w-64 lg:h-28 bg-white rounded-lg flex justify-center items-center gap-4">
+            <img class="bg-[#EFEBE3] rounded-lg w-16 h-16 object-contain"
+              src="https://cdn-icons-png.flaticon.com/512/2909/2909761.png" alt="Fruits">
+            <div>
+              <div class="flex gap-2">
+                <i class="fa-solid fa-star text-yellow-500"></i>
+                <p class="text-xs lg:text-xl">4.6</p>
+              </div>
+              <h4 class="text-xs lg:text-xl font-bold">Fresh Fruits</h4>
+              <p class="text-xs lg:text-xl">$45.00</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- popular_products_end -->
+
+    <!-- arrivals_and_offers_start -->
+    <section class="mt-0 mb-16 lg:ml-4 lg:mt-1 lg:mb-20">
+      <h1 class="ml-4 lg:ml-16 font-sora font-semibold text-3xl lg:text-4xl text-left pt-16 pb-8 text-green-600">
+        Arrivals
+        & Offers</h1>
+      <div class="flex flex-col lg:flex-row lg:justify-center items-center gap-2 lg:gap-10">
+        <div class="w-[95%] h-[95%] lg:w-[700px] lg:h-80 flex justify-between bg-green-800 rounded-xl">
+          <div class="pl-4 lg:pl-8 lg:pt-6 flex flex-col justify-center items-center">
+            <img class="mt-6 mb-4 lg:mb-8" src="./images/dawat-logo.png" alt="">
+            <button
+              class="w-full lg:w-52 lg:mb-9 mt-2 mb-4 lg:mt-2 p-1 lg:pt-2 lg:pb-2 rounded lg:rounded-lg text-white font-poppins text-xs font-semibold bg-green-500">
+              Cook Exotic Dishes
+            </button>
+            <h2 class="font-poppins lg:text-3xl lg:mb-6 lg:mt-2 text-white">UP to <span class="font-extrabold">20%
+                OFF</span></h2>
+          </div>
+          <div class="lg:pt-8">
+            <img class="pt-6 lg:pb-6 h-[95%] lg:h-[100%]" src="./images/dawat-mock-up.png" alt="">
+          </div>
+        </div>
+        <div class="w-[95%] h-[95%] lg:w-[450px] lg:h-80 flex justify-evenly items-center bg-blue-900 rounded-xl">
+          <div>
+            <img src="./images/india-gate-logo.png" alt="">
+            <button
+              class="w-full lg:w-52 lg:mb-9 lg:mt-2 p-1 lg:pt-2 lg:pb-2 rounded lg:rounded-lg text-xs text-white font-poppins font-semibold bg-blue-600">
+              World’s No.1 Rice
+            </button>
+            <h2 class="font-poppins lg:text-3xl lg:mb-6 lg:mt-2 text-white">UP to <span class="font-extrabold">40%
+                OFF</span></h2>
+          </div>
+          <div>
+            <img class="h-[160px] lg:h-full" src="./images/india-gate-mock-up.png" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- arrivals_and_offers_end -->
+
+    <!-- History & Alliance Section -->
+    <section class="w-[90%] mx-auto my-16 bg-white p-8 rounded-xl shadow-lg border-l-4 border-green-600">
+      <div class="flex flex-col lg:flex-row items-center gap-10">
+        <div class="lg:w-1/2">
+          <h2 class="font-sora text-4xl font-bold text-green-800 mb-6">Our History & Strategic Alliance</h2>
+          <p class="font-poppins text-lg text-gray-700 mb-4">
+            Founded in 2024, <span class="font-bold text-green-600">Bairon y Huver</span> started as a humble local
+            market with a dream: to bring the freshest produce to every Colombian table.
+          </p>
+          <p class="font-poppins text-lg text-gray-700 mb-4">
+            In a historic move to support local economy, we formed a powerful alliance with <span
+              class="font-bold text-blue-600">Supermercado Popular</span>. This partnership ensures that our farmers
+            get fair prices while our customers enjoy exclusive financial benefits.
+          </p>
+          <div class="flex gap-4 mt-6">
+            <img src="./images/logo-bairon-huver.png" class="w-24 opacity-80" alt="Bairon y Huver">
+            <span class="text-4xl text-gray-300">+</span>
+            <div
+              class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center text-blue-800 font-bold text-center text-xs">
+              Supermercado<br>Popular
+            </div>
+          </div>
+        </div>
+        <div class="lg:w-1/2">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1000&auto=format&fit=crop"
+            alt="Market History" class="rounded-xl shadow-2xl w-full h-80 object-cover">
+        </div>
+      </div>
+    </section>
+
+    <!-- faq_section_start -->
+    <section class="w-[90%] h-[90%] mx-auto my-9 text-center bg-cover bg-center rounded-lg ">
+      <h1 class="font-sora text-5xl font-extrabold mb-6 mt-28 text-green-600">Preguntas Frecuentes (FAQ)</h1>
+      <p class="font-poppins text-xl mb-16">Everything you need to know about shopping with us in Colombia.</p>
+      <div class="flex flex-col-reverse lg:flex-row lg:justify-end">
+        <div class="lg:w-1/2 ">
+          <div class="p-4 collapse collapse-plus bg-base-200 mb-6 bg-green-300">
+            <input type="radio" name="my-accordion-3" />
+            <div class="collapse-title text-xl font-sora text-left font-extrabold eb-garamond">1. ¿Aceptan Nequi o
+              DaviPlata?
+            </div>
+            <div class="collapse-content text-left ">
+              <p class="font-poppins lg:pr-6">
+                <span class="text-xl font-extrabold">Respuesta:</span> <br>
+                ¡Claro que sí! Sabemos lo importante que es para ti. Aceptamos pagos directos por Nequi, DaviPlata, y
+                también transferencias Bancolombia. Solo selecciona la opción en el checkout.
+              </p>
+            </div>
+          </div>
+          <div class="p-4 collapse collapse-plus bg-base-200 mb-6 bg-green-300">
+            <input type="radio" name="my-accordion-3" checked="checked" />
+            <div class="collapse-title text-xl font-sora text-left font-extrabold eb-garamond">2. ¿Hacen domicilios en
+              todo Neiva?</div>
+            <div class="collapse-content text-left ">
+              <p class="font-poppins lg:pr-6">
+                <span class="text-xl font-extrabold">Respuesta:</span> <br>
+                Sí, cubrimos toda la zona urbana de Neiva y alrededores. El costo varía según la zona (Norte, Sur,
+                Oriente, Occidente). ¡Y si tienes el cupón FREESHIP, te sale gratis!
+              </p>
+            </div>
+          </div>
+          <div class="p-4 collapse collapse-plus bg-base-200 mb-6 bg-green-300">
+            <input type="radio" name="my-accordion-3" />
+            <div class="collapse-title text-xl font-sora text-left font-extrabold eb-garamond">3. ¿Qué beneficios tengo
+              con Banco Popular de Neiva?</div>
+            <div class="collapse-content text-left">
+              <p class="font-poppins lg:pr-6">
+                <span class="text-xl font-extrabold">Respuesta:</span> <br>
+                Gracias a nuestra alianza, si pagas con tarjetas del Banco Popular de Neiva, acumulas doble puntaje en
+                nuestro programa de fidelización "Puntos Huver".
+              </p>
+            </div>
+          </div>
+          <div class="p-4 collapse collapse-plus bg-base-200 bg-green-300">
+            <input type="radio" name="my-accordion-3" />
+            <div class="collapse-title text-xl font-sora text-left font-extrabold eb-garamond">4. What is your return
+              and refund
+              policy?</div>
+            <div class="collapse-content text-left ">
+              <p class="font-poppins lg:pr-6">
+                <span class="text-xl font-extrabold">Answer:</span> <br>
+                We strive to ensure you’re completely satisfied with your purchase. If you receive damaged or incorrect
+                items, please
+                contact our customer service team within 48 hours of delivery. We will arrange for a replacement,
+                refund, or credit
+                according to your preference. For more details on eligible items and the return process, please visit
+                our Return Policy
+                page or reach out to our support team.
+              </p>
+            </div>
+          </div>
+
+        </div>
+        <div class="flex justify-end mb-6">
+          <img class="lg:w-[80%]" src="./images/faq.png" alt="">
+        </div>
+      </div>
+    </section>
+    <!-- faq_section_end -->
+
+  </main>
+  <!-- main_section_end -->
+
+  <!-- 3D Map Section -->
+  <section id="store-map" class="w-full py-10 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-sora font-bold text-center text-green-600 mb-8">Explore Our Store in 3D</h2>
+      <div id="map3d" class="w-full h-[500px] rounded-xl overflow-hidden shadow-2xl border-4 border-green-500 relative">
+        <div class="absolute top-4 left-4 bg-white/80 p-4 rounded-lg z-10">
+          <h3 class="font-bold">Store Guide</h3>
+          <ul class="text-sm space-y-1">
+            <li><span class="inline-block w-3 h-3 bg-green-500 rounded-full mr-2"></span>Vegetables & Fruits</li>
+            <li><span class="inline-block w-3 h-3 bg-red-600 rounded-full mr-2"></span>Meats</li>
+            <li><span class="inline-block w-3 h-3 bg-yellow-200 rounded-full mr-2"></span>Dairy</li>
+            <li><span class="inline-block w-3 h-3 bg-orange-500 rounded-full mr-2"></span>Snacks</li>
+            <li><span class="inline-block w-3 h-3 bg-cyan-500 rounded-full mr-2"></span>Drinks</li>
+            <li><span class="inline-block w-3 h-3 bg-purple-500 rounded-full mr-2"></span>Cleaning</li>
+            <li><span class="inline-block w-3 h-3 bg-yellow-500 rounded-full mr-2"></span>Pet Food</li>
+            <li><span class="inline-block w-3 h-3 bg-blue-600 rounded-full mr-2"></span>Checkout</li>
+          </ul>
+          <p class="text-xs mt-2 text-gray-600">Left Click: Rotate | Right Click: Pan | Scroll: Zoom</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modals -->
+  <!-- Login Modal -->
+  <dialog id="my_modal_login" class="modal">
+    <div class="modal-box">
+      <h3 class="font-bold text-lg">Login</h3>
+      <div class="form-control w-full max-w-xs mx-auto mt-4">
+        <label class="label"><span class="label-text">Username</span></label>
+        <input type="text" id="login-user" placeholder="Type here" class="input input-bordered w-full max-w-xs" />
+        <label class="label"><span class="label-text">Password</span></label>
+        <input type="password" id="login-pass" placeholder="Type here" class="input input-bordered w-full max-w-xs" />
+      </div>
+      <div class="modal-action">
+        <form method="dialog">
+          <button class="btn">Close</button>
+          <button type="button" onclick="loginAccount()" class="btn btn-primary">Login</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Register Modal -->
+  <dialog id="my_modal_register" class="modal">
+    <div class="modal-box w-11/12 max-w-2xl">
+      <h3 class="font-bold text-2xl text-center text-green-600">Create Your Account</h3>
+      <p class="text-center text-gray-500 mb-4">Join us for exclusive offers and faster checkout!</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="form-control w-full">
+          <label class="label"><span class="label-text">Full Name</span></label>
+          <input type="text" id="reg-name" placeholder="John Doe" class="input input-bordered w-full" />
+        </div>
+        <div class="form-control w-full">
+          <label class="label"><span class="label-text">Username</span></label>
+          <input type="text" id="new-user" placeholder="johndoe123" class="input input-bordered w-full" />
+        </div>
+        <div class="form-control w-full">
+          <label class="label"><span class="label-text">Email</span></label>
+          <input type="email" id="reg-email" placeholder="john@example.com" class="input input-bordered w-full" />
+        </div>
+        <div class="form-control w-full">
+          <label class="label"><span class="label-text">Phone Number</span></label>
+          <input type="tel" id="reg-phone" placeholder="+57 300 123 4567" class="input input-bordered w-full" />
+        </div>
+        <div class="form-control w-full md:col-span-2">
+          <label class="label"><span class="label-text">Address</span></label>
+          <input type="text" id="reg-address" placeholder="123 Main St, City" class="input input-bordered w-full" />
+        </div>
+        <div class="form-control w-full md:col-span-2">
+          <label class="label"><span class="label-text">Password</span></label>
+          <input type="password" id="new-pass" placeholder="********" class="input input-bordered w-full" />
+        </div>
+      </div>
+
+      <div class="modal-action justify-center mt-6">
+        <form method="dialog">
+          <button class="btn btn-ghost mr-2">Cancel</button>
+          <button type="button" onclick="registerAccount()" class="btn btn-success text-white px-8">Create
+            Account</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Cart Drawer/Modal -->
+  <dialog id="my_modal_cart" class="modal modal-bottom sm:modal-middle">
+    <div class="modal-box">
+      <h3 class="font-bold text-lg">Your Shopping Cart</h3>
+      <div id="cart-items" class="py-4 flex flex-col gap-2 max-h-96 overflow-y-auto">
+        <!-- Items will be injected here -->
+        <p class="text-center text-gray-500">Your cart is empty.</p>
+      </div>
+      <div class="divider"></div>
+      <div class="flex justify-between items-center font-bold text-xl">
+        <span>Total:</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <div class="modal-action">
+        <form method="dialog">
+          <button class="btn">Close</button>
+          <button type="button" onclick="openCheckoutModal()" class="btn btn-primary">Proceed to Checkout</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Checkout Modal -->
+  <dialog id="my_modal_checkout" class="modal">
+    <div class="modal-box w-11/12 max-w-3xl">
+      <h3 class="font-bold text-2xl text-center mb-6">Checkout</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Delivery Info -->
+        <div>
+          <h4 class="font-bold text-lg mb-4">Delivery Details</h4>
+          <div class="form-control w-full mb-4">
+            <label class="label"><span class="label-text">Select Zone</span></label>
+            <select id="delivery-zone" class="select select-bordered" onchange="updateTotalWithDelivery()">
+              <option value="0" disabled selected>Select your zone</option>
+              <option value="5000">North Zone ($5,000)</option>
+              <option value="7000">South Zone ($7,000)</option>
+              <option value="6000">East Zone ($6,000)</option>
+              <option value="6000">West Zone ($6,000)</option>
+            </select>
+          </div>
+          <div class="bg-base-200 p-4 rounded-lg">
+            <div class="flex justify-between mb-2"><span>Subtotal:</span><span id="checkout-subtotal">$0.00</span></div>
+            <div class="flex justify-between mb-2"><span>Delivery Fee:</span><span id="checkout-delivery">$0.00</span>
+            </div>
+            <div class="flex justify-between font-bold text-xl mt-2 border-t pt-2"><span>Total:</span><span
+                id="checkout-total">$0.00</span></div>
+          </div>
+        </div>
+
+        <!-- Payment Info -->
+        <div>
+          <h4 class="font-bold text-lg mb-4">Payment Method</h4>
+          <div class="form-control">
+            <label class="label cursor-pointer justify-start gap-4 border p-3 rounded-lg mb-2">
+              <input type="radio" name="payment-method" value="Cash" class="radio radio-primary" checked />
+              <span class="label-text font-bold"><i class="fa-solid fa-money-bill-wave mr-2"></i> Cash</span>
+            </label>
+            <label class="label cursor-pointer justify-start gap-4 border p-3 rounded-lg mb-2">
+              <input type="radio" name="payment-method" value="Bancolombia" class="radio radio-primary" />
+              <span class="label-text font-bold"><i class="fa-solid fa-building-columns mr-2"></i> Bancolombia</span>
+            </label>
+            <label class="label cursor-pointer justify-start gap-4 border p-3 rounded-lg mb-2">
+              <input type="radio" name="payment-method" value="BBVA" class="radio radio-primary" />
+              <span class="label-text font-bold"><i class="fa-solid fa-credit-card mr-2"></i> BBVA</span>
+            </label>
+            <label class="label cursor-pointer justify-start gap-4 border p-3 rounded-lg mb-2">
+              <input type="radio" name="payment-method" value="Nequi" class="radio radio-primary" />
+              <span class="label-text font-bold"><i class="fa-solid fa-mobile-screen mr-2"></i> Nequi</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-action">
+        <form method="dialog">
+          <button class="btn btn-ghost">Cancel</button>
+          <button type="button" onclick="processPayment()" class="btn btn-success text-white px-8">Pay Now</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Invoice Modal -->
+  <dialog id="my_modal_invoice" class="modal">
+    <div class="modal-box w-11/12 max-w-2xl bg-white text-black">
+      <div class="text-center mb-6">
+        <img src="./images/logo-bairon-huver.png" alt="Logo" class="w-32 mx-auto mb-2">
+        <h2 class="text-3xl font-bold text-green-700">Payment Successful!</h2>
+        <p class="text-gray-500">Thank you for your order.</p>
+      </div>
+
+      <div class="border-t border-b py-4 my-4">
+        <div class="flex justify-between mb-2">
+          <span class="font-bold">Order ID:</span>
+          <span id="invoice-id">#123456</span>
+        </div>
+        <div class="flex justify-between mb-2">
+          <span class="font-bold">Date:</span>
+          <span id="invoice-date">Nov 23, 2025</span>
+        </div>
+        <div class="flex justify-between mb-2">
+          <span class="font-bold">Payment Method:</span>
+          <span id="invoice-payment">Cash</span>
+        </div>
+        <div class="flex justify-between mb-2">
+          <span class="font-bold">Estimated Delivery:</span>
+          <span id="invoice-time" class="text-green-600 font-bold">45 mins</span>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h4 class="font-bold mb-2">Items:</h4>
+        <ul id="invoice-items" class="text-sm space-y-1">
+          <!-- Items -->
+        </ul>
+      </div>
+
+      <div class="flex justify-between font-bold text-xl border-t pt-4">
+        <span>Grand Total:</span>
+        <span id="invoice-total">$0.00</span>
+      </div>
+
+      <div class="modal-action justify-center">
+        <form method="dialog">
+          <button class="btn btn-primary w-full" onclick="closeInvoice()">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Manager Dashboard Modal -->
+  <dialog id="my_modal_manager" class="modal">
+    <div class="modal-box w-11/12 max-w-5xl h-[90vh]">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-2xl text-green-700">Manager Dashboard</h3>
+        <form method="dialog">
+          <button class="btn btn-sm btn-circle btn-ghost">✕</button>
+        </form>
+      </div>
+
+      <div role="tablist" class="tabs tabs-boxed mb-6">
+        <a role="tab" class="tab tab-active" onclick="switchManagerTab('sales')">Sales Log</a>
+        <a role="tab" class="tab" onclick="switchManagerTab('analytics')">Analytics & Graphs</a>
+        <a role="tab" class="tab" onclick="switchManagerTab('inventory')">Inventory</a>
+      </div>
+
+      <!-- Sales Log View -->
+      <div id="manager-sales-view" class="overflow-x-auto h-[70vh]">
+        <table class="table table-zebra sticky top-0">
+          <thead class="bg-base-200">
+            <tr>
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Payment</th>
+            </tr>
+          </thead>
+          <tbody id="sales-table-body">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Analytics View -->
+      <div id="manager-analytics-view" class="hidden h-[70vh] overflow-y-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+          <div class="stat bg-base-200 rounded-box shadow">
+            <div class="stat-title">Total Sales Today</div>
+            <div class="stat-value text-green-600" id="analytics-total-sales">$0.00</div>
+            <div class="stat-desc">Based on today's receipts</div>
+          </div>
+          <div class="stat bg-base-200 rounded-box shadow">
+            <div class="stat-title">Total Orders</div>
+            <div class="stat-value text-blue-600" id="analytics-total-orders">0</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="bg-white p-4 rounded-xl shadow border">
+            <h4 class="font-bold text-lg mb-4 text-center">Payment Methods</h4>
+            <canvas id="paymentChart"></canvas>
+          </div>
+          <div class="bg-white p-4 rounded-xl shadow border">
+            <h4 class="font-bold text-lg mb-4 text-center">Sales Performance</h4>
+            <canvas id="salesChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory View -->
+      <div id="manager-inventory-view" class="hidden overflow-x-auto h-[70vh]">
+        <table class="table table-xs">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-table-body">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Scripts -->
+  <script src="./account.js"></script>
+  <script src="./cart.js"></script>
+  <script src="./map.js"></script>
+  <script src="./products.js"></script>
+
+  <!-- footer_and_overlapping_card_in_relative_div_start -->
+  <div class="relative mt-32">
+    <!-- overlapping_get_grocery_news_card_start -->
+    <div
+      class="absolute w-5/6 -top-56 right-8 lg:w-5/6 lg:-top-52 lg:right-28 flex flex-col lg:flex-row gap-4 p-4 bg-[#EFEBE4] rounded-3xl z-20 shadow-xl">
+      <div class="lg:p-6 ">
+        <img src="./images/vegetable-busket.png" alt="" class="w-32 lg:w-auto mx-auto">
+      </div>
+      <div class="flex flex-col gap-4 justify-center items-center lg:items-start text-center lg:text-left">
+        <h2 class="text-2xl lg:text-4xl font-bold text-green-600 lg:text-black">Get Grocery News!</h2>
+        <p class="text-xs lg:text-xl">Exclusive training tips, tricks, product deals and more.</p>
+        <div class="flex flex-col lg:flex-row gap-2 w-full">
+          <input class="w-full lg:w-auto flex-grow pt-3 pb-3 pl-3 rounded-lg border border-gray-300" type="text"
+            placeholder="Enter email....">
+          <button
+            class="text-white bg-green-600 pl-6 pr-6 pt-3 pb-3 rounded-lg font-bold hover:bg-green-700 transition">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <!-- overlapping_get_grocery_news_card_end -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="w-full bg-gray-900 text-white pt-40 pb-16">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-4xl font-sora font-bold mb-8 text-green-400">Get in Touch</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="p-6 border border-gray-700 rounded-xl hover:bg-gray-800 transition">
+            <i class="fa-brands fa-whatsapp text-5xl text-green-500 mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">WhatsApp</h3>
+            <p class="text-gray-400">Chat with us directly</p>
+            <a href="https://wa.me/573208248854" class="text-green-400 font-bold mt-2 block">+57 320 824 8854</a>
+          </div>
+          <div class="p-6 border border-gray-700 rounded-xl hover:bg-gray-800 transition">
+            <i class="fa-solid fa-location-dot text-5xl text-red-500 mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">Visit Us</h3>
+            <p class="text-gray-400">Main Store</p>
+            <p class="text-white mt-2">Calle 123 #45-67, Neiva, Huila</p>
+          </div>
+          <div class="p-6 border border-gray-700 rounded-xl hover:bg-gray-800 transition">
+            <i class="fa-solid fa-envelope text-5xl text-blue-500 mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">Email Us</h3>
+            <p class="text-gray-400">Support & Sales</p>
+            <a href="mailto:contacto@baironyhuver.com"
+              class="text-blue-400 font-bold mt-2 block">contacto@baironyhuver.com</a>
+          </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-gray-800 text-gray-500 text-sm">
+          <p>&copy; 2025 Bairon y Huver Supermarket. All rights reserved.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- footer-and_overlapping_card_in_relative_div_end -->
+</body>
+<!-- body_section_end -->
+
+</html>

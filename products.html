@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - Bairon y Huver</title>
+    <!-- google_font_cdns -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Barcode+39+Text&display=swap" rel="stylesheet">
+    <!-- daisyUI & Tailwind -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.23/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Styles -->
+    <style>
+        .font-sora {
+            font-family: "Sora", serif;
+        }
+
+        .font-poppins {
+            font-family: "Poppins", serif;
+        }
+
+        .font-barcode {
+            font-family: "Libre Barcode 39 Text", system-ui;
+            font-size: 2rem;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'btn-primary': '#16a34a' }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/d18f75e53f.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="w-full mx-auto my-4">
+        <nav class="w-full border-b-2 border-green-300 lg:border-b-0">
+            <div class="navbar bg-base-100 w-[90%] mx-auto">
+                <div class="navbar-start flex items-center gap-2">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <img class="w-24" src="./images/logo-bairon-huver.png" alt="Logo">
+                        <span class="font-sora font-bold text-xl text-green-800 tracking-tight hidden lg:block">Bairon y
+                            Huver</span>
+                    </a>
+                </div>
+                <div class="navbar-center hidden lg:flex">
+                    <ul class="menu menu-horizontal px-1 font-sora text-lg text-[#4b4b4b]">
+                        <li><a href="index.html" class="font-bold">Home</a></li>
+                        <li><a href="products.html" class="font-bold text-green-600">All Products</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="navbar-end gap-4">
+                    <!-- Cart Icon -->
+                    <div class="indicator cursor-pointer" onclick="toggleCart()">
+                        <span class="indicator-item badge badge-secondary hidden" id="cart-count">0</span>
+                        <i class="fa-solid fa-cart-shopping text-2xl text-green-600"></i>
+                    </div>
+                    <!-- Login/Register -->
+                    <div id="user-info" class="hidden flex gap-2 items-center">
+                        <span id="user-name" class="font-sora font-bold text-green-700"></span>
+                        <button onclick="logout()" class="btn btn-sm btn-outline btn-error">Logout</button>
+                    </div>
+                    <button id="login-btn" onclick="document.getElementById('my_modal_login').showModal()"
+                        class="btn btn-primary text-white font-sora">Login</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="w-[90%] mx-auto my-10 font-poppins relative">
+        <!-- Back to Home Button -->
+        <a href="index.html"
+            class="fixed bottom-8 right-8 z-50 btn btn-circle btn-lg btn-primary text-white shadow-lg hover:scale-110 transition-transform"
+            title="Back to Home">
+            <i class="fa-solid fa-house"></i>
+        </a>
+
+        <h1 class="text-4xl font-bold text-center mb-2 font-sora text-green-800">Our Complete Catalog</h1>
+        <p class="text-center text-gray-500 mb-10">Explore our wide range of fresh products.</p>
+
+        <!-- Category Navigation -->
+        <div
+            class="flex flex-wrap justify-center gap-4 mb-10 sticky top-0 z-40 bg-white/90 backdrop-blur-sm py-4 shadow-sm">
+            <a href="#veg" class="btn btn-outline btn-success btn-sm">Vegetables</a>
+            <a href="#meat" class="btn btn-outline btn-success btn-sm">Meats</a>
+            <a href="#dairy" class="btn btn-outline btn-success btn-sm">Dairy</a>
+            <a href="#snack" class="btn btn-outline btn-success btn-sm">Snacks</a>
+            <a href="#drink" class="btn btn-outline btn-success btn-sm">Beverages</a>
+            <a href="#liquor" class="btn btn-outline btn-success btn-sm">Liquors</a>
+            <a href="#pet" class="btn btn-outline btn-success btn-sm">Pet Food</a>
+            <a href="#clean" class="btn btn-outline btn-success btn-sm">Cleaning</a>
+        </div>
+
+        <!-- Product Sections Container -->
+        <div id="product-container" class="min-h-screen max-w-7xl mx-auto">
+            <!-- Sections will be populated by JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer p-10 bg-base-200 text-base-content mt-20">
+        <aside>
+            <img src="./images/logo-bairon-huver.png" class="w-32" alt="">
+            <p>Bairon y Huver Supermarket.<br>Quality and Freshness since 2024</p>
+        </aside>
+        <nav>
+            <header class="footer-title">Services</header>
+            <a class="link link-hover">Delivery</a>
+            <a class="link link-hover">Pickup</a>
+            <a class="link link-hover">Catering</a>
+        </nav>
+        <nav>
+            <header class="footer-title">Company</header>
+            <a class="link link-hover">About us</a>
+            <a class="link link-hover">Contact</a>
+            <a class="link link-hover">Jobs</a>
+        </nav>
+        <nav>
+            <header class="footer-title">Legal</header>
+            <a class="link link-hover">Terms of use</a>
+            <a class="link link-hover">Privacy policy</a>
+            <a class="link link-hover">Cookie policy</a>
+        </nav>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <dialog id="my_modal_login" class="modal">
+        <div class="modal-box">
+            <h3 class="font-bold text-lg">Login</h3>
+            <div class="form-control w-full max-w-xs mx-auto mt-4">
+                <label class="label"><span class="label-text">Username</span></label>
+                <input type="text" id="login-user" placeholder="Type here"
+                    class="input input-bordered w-full max-w-xs" />
+                <label class="label"><span class="label-text">Password</span></label>
+                <input type="password" id="login-pass" placeholder="Type here"
+                    class="input input-bordered w-full max-w-xs" />
+            </div>
+            <div class="modal-action">
+                <form method="dialog">
+                    <button class="btn">Close</button>
+                    <button type="button" onclick="loginAccount()" class="btn btn-primary">Login</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Cart Modal -->
+    <dialog id="my_modal_cart" class="modal">
+        <div class="modal-box">
+            <h3 class="font-bold text-lg">Your Cart</h3>
+            <div id="cart-items" class="py-4 flex flex-col gap-2 max-h-96 overflow-y-auto">
+                <!-- Items will be injected here -->
+            </div>
+            <div class="divider"></div>
+            <div class="flex justify-between items-center font-bold text-xl">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <div class="modal-action">
+                <form method="dialog">
+                    <button class="btn">Close</button>
+                    <button type="button" onclick="openCheckoutModal()" class="btn btn-primary">Proceed to
+                        Checkout</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Checkout Modal -->
+    <dialog id="my_modal_checkout" class="modal">
+        <div class="modal-box w-11/12 max-w-3xl">
+            <h3 class="font-bold text-2xl text-center mb-6">Checkout</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Delivery Info -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Delivery Details</h4>
+                    <div class="form-control w-full mb-4">
+                        <label class="label"><span class="label-text">Select Zone</span></label>
+                        <select id="delivery-zone" class="select select-bordered" onchange="updateTotalWithDelivery()">
+                            <option value="0" disabled selected>Select your zone</option>
+                            <option value="5000">North Zone ($5,000)</option>
+                            <option value="7000">South Zone ($7,000)</option>
+                            <option value="6000">East Zone ($6,000)</option>
+                            <option value="6000">West Zone ($6,000)</option>
+                        </select>
+                    </div>
+                    <div class="bg-base-200 p-4 rounded-lg">
+                        <div class="flex justify-between mb-2"><span>Subtotal:</span><span
+                                id="checkout-subtotal">$0.00</span></div>
+                        <div class="flex justify-between mb-2"><span>Delivery Fee:</span><span
+                                id="checkout-delivery">$0.00</span></div>
+                        <div class="flex justify-between font-bold text-xl mt-2 border-t pt-2"><span>Total:</span><span
+                                id="checkout-total">$0.00</span></div>
+                    </div>
+                </div>
+
+                <!-- Payment Info -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Payment Method</h4>
+                    <div class="form-control">
+                        <label class="label cursor-pointer justify-start gap-4 border p-3 rounded-lg mb-2">
+                            <input type="radio" name="payment-method" value="Cash" class="radio radio-primary"
+                                checked />
+                            <span class="label-text font-bold"><i class="fa-solid fa-money-bill-wave mr-2"></i>
+                                Cash</span>
+                        </label>
+                        <label class="label cursor-pointer justify-start gap-4 border p-3 rounded-lg mb-2">
+                            <input type="radio" name="payment-method" value="Bancolombia" class="radio radio-primary" />
+                            <span class="label-text font-bold"><i class="fa-solid fa-building-columns mr-2"></i>
+                                Bancolombia</span>
+                        </label>
+                        <label class="label cursor-pointer justify-start gap-4 border p-3 rounded-lg mb-2">
+                            <input type="radio" name="payment-method" value="BBVA" class="radio radio-primary" />
+                            <span class="label-text font-bold"><i class="fa-solid fa-credit-card mr-2"></i> BBVA</span>
+                        </label>
+                        <label class="label cursor-pointer justify-start gap-4 border p-3 rounded-lg mb-2">
+                            <input type="radio" name="payment-method" value="Nequi" class="radio radio-primary" />
+                            <span class="label-text font-bold"><i class="fa-solid fa-mobile-screen mr-2"></i>
+                                Nequi</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-action">
+                <form method="dialog">
+                    <button class="btn btn-ghost">Cancel</button>
+                    <button type="button" onclick="processPayment()" class="btn btn-success text-white px-8">Pay
+                        Now</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Invoice Modal -->
+    <dialog id="my_modal_invoice" class="modal">
+        <div class="modal-box w-11/12 max-w-2xl bg-white text-black">
+            <div class="text-center mb-6">
+                <img src="./images/logo-bairon-huver.png" alt="Logo" class="w-32 mx-auto mb-2">
+                <h2 class="text-3xl font-bold text-green-700">Payment Successful!</h2>
+                <p class="text-gray-500">Thank you for your order.</p>
+            </div>
+
+            <div class="border-t border-b py-4 my-4">
+                <div class="flex justify-between mb-2">
+                    <span class="font-bold">Order ID:</span>
+                    <span id="invoice-id">#123456</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                    <span class="font-bold">Date:</span>
+                    <span id="invoice-date">Nov 23, 2025</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                    <span class="font-bold">Payment Method:</span>
+                    <span id="invoice-payment">Cash</span>
+                </div>
+                <div class="flex justify-between mb-2">
+                    <span class="font-bold">Estimated Delivery:</span>
+                    <span id="invoice-time" class="text-green-600 font-bold">45 mins</span>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <h4 class="font-bold mb-2">Items:</h4>
+                <ul id="invoice-items" class="text-sm space-y-1">
+                    <!-- Items -->
+                </ul>
+            </div>
+
+            <div class="flex justify-between font-bold text-xl border-t pt-4">
+                <span>Grand Total:</span>
+                <span id="invoice-total">$0.00</span>
+            </div>
+
+            <div class="modal-action justify-center">
+                <form method="dialog">
+                    <button class="btn btn-primary w-full" onclick="closeInvoice()">Close</button>
+                </form>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Scripts -->
+    <script src="./account.js"></script>
+    <script src="./cart.js"></script>
+    <script src="./products.js"></script>
+</body>
+
+</html>
